@@ -9,6 +9,12 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   server: {
     port: Config.posts.web,
+    proxy: {
+      '/api': {
+        target: `http://localhost:${Config.posts.server}`,
+        changeOrigin: true
+      }
+    }
   },
   plugins: [
     vue(),
