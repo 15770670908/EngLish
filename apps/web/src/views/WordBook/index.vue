@@ -78,7 +78,7 @@ const query = ref<WordQuery>({
 })
 
 const serchWord = () => {
-    total.value = 1
+    query.value.page = 1
     getList()
 }
 const getList = async () => {
